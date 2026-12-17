@@ -5,3 +5,7 @@ obj/
 *.suo
 .env
 appsettings.Local.json
+*.db
+*.sqlite
+*.sqlite3
+Data/*.db

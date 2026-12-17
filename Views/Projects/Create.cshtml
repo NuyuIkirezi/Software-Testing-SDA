@@ -1,0 +1,5 @@
+@model SDAConstructionManagementSystem.Models.Project
+@{ ViewData["Title"] = "New project"; }
+<div class="page-heading"><div><p class="eyebrow">Projects</p><h1>New project</h1></div><a asp-action="Index" class="btn btn-light">Back to projects</a></div>
+<section class="content-card"><form asp-action="Create" method="post"><partial name="_Form" model="Model" /><div class="mt-4"><button type="submit" class="btn btn-accent">Create project</button> <a asp-action="Index" class="btn btn-light">Cancel</a></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

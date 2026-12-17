@@ -1,0 +1,16 @@
+﻿@model SDAConstructionManagementSystem.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-heading"><div><p class="eyebrow">Overview</p><h1>Construction dashboard</h1><p class="text-muted mb-0">Monitor projects, budgets, and site activity from one place.</p></div><a class="btn btn-accent" asp-controller="Projects" asp-action="Create"><i class="bi bi-plus-lg"></i> New project</a></div>
+<div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon navy"><i class="bi bi-buildings"></i></span><div><span class="metric-label">Total projects</span><strong>@Model.TotalProjects</strong></div></div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon orange"><i class="bi bi-activity"></i></span><div><span class="metric-label">Active projects</span><strong>@Model.ActiveProjects</strong></div></div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon green"><i class="bi bi-check2-circle"></i></span><div><span class="metric-label">Completed projects</span><strong>@Model.CompletedProjects</strong></div></div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="metric-card"><span class="metric-icon blue"><i class="bi bi-wallet2"></i></span><div><span class="metric-label">Remaining budget</span><strong>@Model.RemainingBudget.ToString("C")</strong></div></div></div>
+</div>
+<div class="row g-4"><div class="col-lg-8"><section class="content-card h-100"><div class="card-heading"><div><h2>Recent projects</h2><p>Latest projects registered in the system.</p></div><a asp-controller="Projects" asp-action="Index" class="link-accent">View all</a></div>
+    @if (Model.RecentProjects.Count == 0) { <div class="empty-state"><i class="bi bi-clipboard2-plus"></i><h3>No projects yet</h3><p>Create your first project to start tracking construction work.</p><a class="btn btn-accent" asp-controller="Projects" asp-action="Create">Add project</a></div> }
+    else { <div class="table-responsive"><table class="table align-middle data-table"><thead><tr><th>Project</th><th>Location</th><th>Status</th><th>Completion</th></tr></thead><tbody>@foreach (var project in Model.RecentProjects) { <tr><td><a asp-controller="Projects" asp-action="Details" asp-route-id="@project.Id" class="fw-semibold">@project.Name</a></td><td>@project.Location</td><td><span class="status-pill @project.Status.ToLowerInvariant().Replace(" ", "-")">@project.Status</span></td><td>@project.ExpectedCompletionDate.ToString("dd MMM yyyy")</td></tr> }</tbody></table></div> }
+</section></div><div class="col-lg-4"><section class="content-card h-100"><div class="card-heading"><div><h2>Financial summary</h2><p>All recorded projects</p></div></div><div class="summary-list"><div><span>Allocated budget</span><strong>@Model.TotalBudget.ToString("C")</strong></div><div><span>Total expenses</span><strong>@Model.TotalExpenses.ToString("C")</strong></div><div class="summary-total"><span>Remaining budget</span><strong>@Model.RemainingBudget.ToString("C")</strong></div></div><a asp-controller="Expenses" asp-action="Index" class="btn btn-outline-navy w-100 mt-4">Review expenses</a></section></div></div>

@@ -1,0 +1,3 @@
+@model SDAConstructionManagementSystem.Models.Project
+@{ ViewData["Title"] = "Delete project"; }
+<div class="page-heading"><div><p class="eyebrow">Projects</p><h1>Delete project</h1></div></div><section class="content-card"><div class="alert alert-warning"><strong>Are you sure?</strong> Deleting <strong>@Model.Name</strong> will also remove its related budgets and expenses.</div><form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button type="submit" class="btn btn-danger">Delete permanently</button> <a asp-action="Index" class="btn btn-light">Cancel</a></form></section>

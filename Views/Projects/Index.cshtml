@@ -1,0 +1,24 @@
+@model IEnumerable<SDAConstructionManagementSystem.Models.Project>
+@{ ViewData["Title"] = "Projects"; }
+<div class="page-heading"><div><p class="eyebrow">Management</p><h1>Projects</h1><p class="text-muted mb-0">Register and monitor construction projects.</p></div><a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg"></i> New project</a></div>
+@if (TempData["Success"] is string message) { <div class="alert alert-success">@message</div> }
+<section class="content-card">
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-6"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by project name or location" /></div>
+        <div class="col-md-3"><select name="status" class="form-select"><option value="">All statuses</option>@foreach (var item in (IReadOnlyList<string>)ViewBag.Statuses) { <option value="@item" selected="@(item == (string?)ViewBag.Status)">@item</option> }</select></div>
+        <div class="col-md-3 d-flex gap-2"><button class="btn btn-outline-navy" type="submit">Filter</button><a asp-action="Index" class="btn btn-light">Reset</a></div>
+    </form>
+    <div class="table-responsive"><table class="table align-middle data-table"><thead><tr><th>Project</th><th>Location</th><th>Manager</th><th>Status</th><th>Completion</th><th></th></tr></thead><tbody>
+    @foreach (var project in Model)
+    {
+        <tr>
+            <td><a asp-action="Details" asp-route-id="@project.Id" class="fw-semibold">@project.Name</a></td>
+            <td>@project.Location</td><td>@(project.ManagerName ?? "Not assigned")</td>
+            <td><span class="status-pill @project.Status.ToLowerInvariant().Replace(" ", "-")">@project.Status</span></td>
+            <td>@project.ExpectedCompletionDate.ToString("dd MMM yyyy")</td>
+            <td class="text-end"><a asp-action="Edit" asp-route-id="@project.Id" class="btn btn-sm btn-light">Edit</a> <a asp-action="Delete" asp-route-id="@project.Id" class="btn btn-sm btn-outline-danger">Delete</a></td>
+        </tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="6" class="text-center text-muted py-5">No projects match your search.</td></tr> }
+    </tbody></table></div>
+</section>
